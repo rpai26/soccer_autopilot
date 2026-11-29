@@ -1,4 +1,9 @@
-"""Instagram Graph API calls (needs an Instagram Professional account linked to a Facebook Page)."""
+"""Instagram API calls. Needs an Instagram Professional (Business/Creator) account.
+
+Two kinds of token work:
+  * Instagram Login token (starts with "IG...") -> graph.instagram.com, no Facebook Page needed
+  * Facebook Login token  (starts with "EAA...") -> graph.facebook.com, account linked to a Facebook Page
+"""
 import json
 import time
 from pathlib import Path
@@ -10,8 +15,13 @@ from . import config
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 
 
+def _instagram_login() -> bool:
+    return (config.IG_ACCESS_TOKEN or "").startswith("IG")
+
+
 def _url(path: str) -> str:
-    return f"https://graph.facebook.com/{config.GRAPH_API_VERSION}/{path.lstrip('/')}"
+    host = "graph.instagram.com" if _instagram_login() else "graph.facebook.com"
+    return f"https://{host}/{config.GRAPH_API_VERSION}/{path.lstrip('/')}"
 
 
 def _call(method: str, path: str, **params) -> dict:
@@ -38,6 +48,13 @@ def user_id() -> str:
         _USER_ID = given
         return _USER_ID
     want = (given or config.HANDLE.lstrip("@")).lower()
+    if _instagram_login():  # the token belongs to exactly one Instagram account
+        me = _call("GET", "me", fields="user_id,username")
+        _USER_ID = str(me.get("user_id") or me["id"])
+        print(f"Instagram @{me.get('username')} has user ID {_USER_ID}")
+        if me.get("username", "").lower() != want:
+            print(f"WARNING: token is for @{me.get('username')}, expected @{want}")
+        return _USER_ID
     pages = _call("GET", "me/accounts", fields="name,instagram_business_account{id,username}").get("data", [])
     found = [p["instagram_business_account"] for p in pages if p.get("instagram_business_account")]
     for acct in found:
