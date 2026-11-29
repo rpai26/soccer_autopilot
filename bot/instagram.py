@@ -30,7 +30,12 @@ def _call(method: str, path: str, **params) -> dict:
     params["access_token"] = config.IG_ACCESS_TOKEN
     resp = requests.request(method, _url(path), params=params, timeout=30)
     if resp.status_code >= 400:
-        raise RuntimeError(f"Instagram API {resp.status_code}: {resp.text[:400]}")
+        hint = ""
+        if "Cannot parse access token" in resp.text:
+            t = config.IG_ACCESS_TOKEN
+            hint = (f"\nHint: the saved IG_ACCESS_TOKEN is {len(t)} characters, starts with {t[:2]!r}, "
+                    f"has spaces: {' ' in t}. A real token is ~150-250 characters starting with 'IG' or 'EAA'.")
+        raise RuntimeError(f"Instagram API {resp.status_code}: {resp.text[:400]}{hint}")
     return resp.json()
 
 
