@@ -1,0 +1,43 @@
+name: Read and reply to comments
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"    # every 30 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-state
+  cancel-in-progress: false
+
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    env:
+      FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      REPLY_MODE: ${{ vars.REPLY_MODE || 'draft' }}       # switch to 'auto' once you trust it
+      COMPETITION: ${{ vars.COMPETITION || 'PL' }}
+      COMPETITION_NAME: ${{ vars.COMPETITION_NAME || 'Premier League' }}
+      HANDLE: ${{ vars.HANDLE || '@matchdaycards' }}
+      DRY_RUN: ${{ vars.DRY_RUN || '1' }}   # practice mode until you set the DRY_RUN variable to 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m bot.comments_job
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "soccer-bot"
+          git config user.email "soccer-bot@users.noreply.github.com"
+          git add state/state.json
+          git diff --cached --quiet || (git commit -m "state: comments" && git pull --rebase && git push)

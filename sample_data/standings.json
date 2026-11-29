@@ -1,0 +1,99 @@
+{
+ "standings": [
+  {
+   "type": "TOTAL",
+   "table": [
+    {
+     "position": 1,
+     "team": {
+      "shortName": "Arsenal"
+     },
+     "playedGames": 13,
+     "goalDifference": 18,
+     "points": 31
+    },
+    {
+     "position": 2,
+     "team": {
+      "shortName": "Liverpool"
+     },
+     "playedGames": 13,
+     "goalDifference": 15,
+     "points": 29
+    },
+    {
+     "position": 3,
+     "team": {
+      "shortName": "Man City"
+     },
+     "playedGames": 13,
+     "goalDifference": 12,
+     "points": 27
+    },
+    {
+     "position": 4,
+     "team": {
+      "shortName": "Chelsea"
+     },
+     "playedGames": 13,
+     "goalDifference": 9,
+     "points": 25
+    },
+    {
+     "position": 5,
+     "team": {
+      "shortName": "Aston Villa"
+     },
+     "playedGames": 13,
+     "goalDifference": 6,
+     "points": 23
+    },
+    {
+     "position": 6,
+     "team": {
+      "shortName": "Newcastle"
+     },
+     "playedGames": 13,
+     "goalDifference": 3,
+     "points": 21
+    },
+    {
+     "position": 7,
+     "team": {
+      "shortName": "Tottenham"
+     },
+     "playedGames": 13,
+     "goalDifference": 0,
+     "points": 19
+    },
+    {
+     "position": 8,
+     "team": {
+      "shortName": "Brighton"
+     },
+     "playedGames": 13,
+     "goalDifference": -3,
+     "points": 17
+    },
+    {
+     "position": 9,
+     "team": {
+      "shortName": "Man United"
+     },
+     "playedGames": 13,
+     "goalDifference": -6,
+     "points": 15
+    },
+    {
+     "position": 10,
+     "team": {
+      "shortName": "Brentford"
+     },
+     "playedGames": 13,
+     "goalDifference": -9,
+     "points": 13
+    }
+   ]
+  }
+ ]
+}

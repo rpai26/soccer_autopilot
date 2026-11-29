@@ -1,0 +1,140 @@
+{
+ "matches": [
+  {
+   "id": 500,
+   "utcDate": "2026-11-28T15:00:00Z",
+   "status": "FINISHED",
+   "homeTeam": {
+    "shortName": "Arsenal"
+   },
+   "awayTeam": {
+    "shortName": "Chelsea"
+   },
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    }
+   }
+  },
+  {
+   "id": 501,
+   "utcDate": "2026-11-28T15:00:00Z",
+   "status": "FINISHED",
+   "homeTeam": {
+    "shortName": "Liverpool"
+   },
+   "awayTeam": {
+    "shortName": "Man City"
+   },
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    }
+   }
+  },
+  {
+   "id": 502,
+   "utcDate": "2026-11-28T15:00:00Z",
+   "status": "FINISHED",
+   "homeTeam": {
+    "shortName": "Newcastle"
+   },
+   "awayTeam": {
+    "shortName": "Aston Villa"
+   },
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 2
+    }
+   }
+  },
+  {
+   "id": 599,
+   "utcDate": "2026-11-28T17:30:00Z",
+   "status": "FINISHED",
+   "homeTeam": {
+    "shortName": "Everton"
+   },
+   "awayTeam": {
+    "shortName": "Fulham"
+   },
+   "score": {
+    "fullTime": {
+     "home": null,
+     "away": 1
+    }
+   }
+  },
+  {
+   "id": 600,
+   "utcDate": "2026-11-29T12:30:00Z",
+   "status": "TIMED",
+   "homeTeam": {
+    "shortName": "Tottenham"
+   },
+   "awayTeam": {
+    "shortName": "Brighton"
+   },
+   "score": {
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "id": 601,
+   "utcDate": "2026-11-29T15:00:00Z",
+   "status": "TIMED",
+   "homeTeam": {
+    "shortName": "Man United"
+   },
+   "awayTeam": {
+    "shortName": "West Ham"
+   },
+   "score": {
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "id": 602,
+   "utcDate": "2026-11-29T15:00:00Z",
+   "status": "TIMED",
+   "homeTeam": {
+    "shortName": "Brentford"
+   },
+   "awayTeam": {
+    "shortName": "Wolves"
+   },
+   "score": {
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "id": 603,
+   "utcDate": "2026-11-29T17:30:00Z",
+   "status": "TIMED",
+   "homeTeam": {
+    "shortName": "Crystal Palace"
+   },
+   "awayTeam": {
+    "shortName": "Nott'm Forest"
+   },
+   "score": {
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  }
+ ]
+}
