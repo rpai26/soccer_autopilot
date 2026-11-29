@@ -30,8 +30,8 @@ Run `echo '{}' > state/state.json` to reset the bot's memory after testing.
 | # | What | Where |
 |---|------|-------|
 | 1 | Free API key for soccer data | football-data.org → register |
-| 2 | Instagram **Professional** (Business/Creator) account linked to a Facebook Page | Instagram app settings |
-| 3 | Meta developer app with Instagram Graph API permissions for publishing and managing comments. Get your IG user ID and a long-lived access token | developers.facebook.com |
+| 2 | Instagram **Professional** (Business/Creator) account. No Facebook Page needed | Instagram app settings |
+| 3 | Meta developer app with the **Instagram** product → "API setup with Instagram login". Generate a token (starts with `IG`). `IG_USER_ID` can just be your @username, because the bot looks up the number | developers.facebook.com |
 | 4 | Anthropic API key (for sorting comments and writing replies) | console.anthropic.com |
 | 5 | Telegram bot via **@BotFather**, then message your bot once and get your chat ID | Telegram |
 | 6 | **Public** GitHub repo with this code. Instagram downloads the card images from it | github.com |
