@@ -7,6 +7,8 @@ import os
 
 def env(name: str, default: str | None = None) -> str | None:
     value = os.getenv(name)
+    if value is not None:
+        value = value.strip().strip('"').strip("'").strip()  # pasted secrets often carry quotes/newlines
     return value if value not in (None, "") else default
 
 

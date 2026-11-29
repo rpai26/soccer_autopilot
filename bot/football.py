@@ -43,7 +43,8 @@ def _get(path: str, params: dict | None = None, sample: str | None = None) -> di
         params=params or {},
         timeout=20,
     )
-    resp.raise_for_status()
+    if resp.status_code >= 400:
+        raise RuntimeError(f"football-data.org {resp.status_code}: {resp.text[:400]}")
     return resp.json()
 
 
